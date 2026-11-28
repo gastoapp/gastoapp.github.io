@@ -1,0 +1,16 @@
+# Mantém o banco do Gastô acordado: o Supabase gratuito pausa depois de 7 dias sem uso.
+# Roda todo dia e faz uma consulta simples (só leitura, sem dados pessoais).
+name: Manter Supabase acordado
+on:
+  schedule:
+    - cron: "17 11 * * *"   # todo dia às 08:17 (Brasília)
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta ao banco
+        run: |
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
+            "https://kihtoeyahbmyivbhiasd.supabase.co/rest/v1/items?select=id&limit=1" \
+            -H "apikey: sb_publishable_NIbg7z_APhF5vWWACp_zEA_4SSJuWLR"
