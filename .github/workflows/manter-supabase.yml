@@ -11,6 +11,8 @@ jobs:
     steps:
       - name: Consulta ao banco
         run: |
-          curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
-            "https://kihtoeyahbmyivbhiasd.supabase.co/rest/v1/items?select=id&limit=1" \
-            -H "apikey: sb_publishable_NIbg7z_APhF5vWWACp_zEA_4SSJuWLR"
+          curl -sS --fail-with-body -X POST \
+            "https://kihtoeyahbmyivbhiasd.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_NIbg7z_APhF5vWWACp_zEA_4SSJuWLR" \
+            -H "Content-Type: application/json" -d '{}'
+          echo
