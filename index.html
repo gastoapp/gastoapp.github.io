@@ -701,7 +701,8 @@ function realityFor(all, O){
   if(hist.length<3) return null;
   const dec=S.goalDec||{}, recent=m=>m && m>=addYM(O,-2);
   const cats=S.categories.map(c=>{
-    const vals=hist.map(m=>sum(all.filter(x=>x.inv===m&&x.e.cat===c.id)));
+    // parcelas que já terminaram não contam no "mês normal": não vão mais se repetir
+    const vals=hist.map(m=>sum(all.filter(x=>x.inv===m&&x.e.cat===c.id&&!(x.e.n>1&&!x.rec&&addYM(x.inv,x.e.n-x.i)<O))));
     const used=vals.filter(v=>v>0).length; if(!used) return null;
     const normal=r2(medianOf(vals)), goal=c.goal||0, over=goal?vals.filter(v=>v>goal+0.004).length:0;
     const fixedV=sum(all.filter(x=>hist.slice(-6).includes(x.inv)&&x.e.cat===c.id&&(x.rec||x.e.n>1)))/Math.min(6,hist.length);
